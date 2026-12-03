@@ -1,0 +1,385 @@
+/*
+ * Hero: the page's one orchestrated moment. The sigil draws itself, the
+ * wordmark settles out of a blur, then the copy and actions arrive.
+ */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7rem var(--gutter) 7.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(
+      55% 45% at 50% 48%,
+      rgb(10 50 60 / 0.75) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      100% 70% at 50% 110%,
+      rgb(120 90 40 / 0.25) 0%,
+      transparent 60%
+    );
+}
+
+/* Faint hex lattice, masked so it only lives around the sigil. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16Zm0 64v33' fill='none' stroke='%23c8aa6e' stroke-width='.6'/%3E%3C/svg%3E")
+    center / 56px 97px;
+  opacity: 0.07;
+  mask-image: radial-gradient(60% 55% at 50% 50%, #000 0%, transparent 75%);
+}
+
+/* Vignette and a gold horizon line where the hero meets the page. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-dark) 20%,
+    var(--gold) 50%,
+    var(--gold-dark) 80%,
+    transparent
+  );
+}
+
+.hero-motes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-sigil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(125vw, 50rem);
+  height: auto;
+  transform: translate(-50%, -52%);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ring {
+  stroke: var(--gold);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sigil-draw 2.2s var(--ease-out) forwards;
+}
+
+.ring-outer {
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+}
+
+.ring-inner {
+  stroke: var(--teal-dim);
+  stroke-opacity: 0.45;
+  animation-delay: 0.25s;
+}
+
+.ring-hex {
+  stroke-opacity: 0.3;
+  animation-delay: 0.45s;
+}
+
+.ring-ticks {
+  stroke: var(--gold);
+  stroke-dasharray: 1 11;
+  stroke-opacity: 0.5;
+  stroke-width: 4;
+}
+
+.runes {
+  stroke: var(--gold);
+  stroke-opacity: 0.75;
+  stroke-width: 1.4;
+}
+
+.ring-diamond {
+  stroke: var(--teal);
+  stroke-opacity: 0.22;
+}
+
+.sigil-spin,
+.sigil-counter {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation:
+    sigil-fade 1.6s ease 0.7s forwards,
+    sigil-turn 160s linear infinite;
+}
+
+.sigil-counter {
+  animation:
+    sigil-fade 1.6s ease 1s forwards,
+    sigil-turn 110s linear infinite reverse;
+}
+
+.hero-content {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  max-width: 60rem;
+}
+
+.hero-title {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.hero-wordmark {
+  display: block;
+  padding-inline: 0.06em;
+  font-family: var(--font-brand);
+  font-size: clamp(2.2rem, 0.4rem + 7.6vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(
+        100deg,
+        transparent 42%,
+        rgb(255 250 235 / 0.75) 50%,
+        transparent 58%
+      )
+      150% 0 / 260% 100% no-repeat,
+    var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgb(0 0 0 / 0.65))
+    drop-shadow(0 0 28px rgb(200 170 110 / 0.22));
+  opacity: 0;
+  animation:
+    wordmark-in 1.5s var(--ease-out) 0.55s forwards,
+    wordmark-shimmer 7s ease-in-out 2.4s infinite;
+}
+
+.hero-sub {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+  font-family: var(--font-brand);
+  font-size: clamp(0.8rem, 0.6rem + 0.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+}
+
+.hero-sub::before,
+.hero-sub::after {
+  content: '';
+  width: clamp(2rem, 6vw, 5rem);
+  height: 9px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5Z' fill='%23c8aa6e'/%3E%3C/svg%3E")
+      right center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, var(--gold)) left center /
+      calc(100% - 13px) 1px no-repeat;
+}
+
+.hero-sub::after {
+  transform: scaleX(-1);
+}
+
+/* Compensate the trailing letter-space so the label stays centered. */
+.hero-sub {
+  margin-inline-end: -0.55em;
+}
+
+.hero-tagline {
+  max-width: 32ch;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.hero-lede {
+  max-width: 52ch;
+  color: var(--cream-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.hero-actions .btn {
+  min-width: 13rem;
+}
+
+.hero-sub,
+.hero-tagline,
+.hero-lede,
+.hero-actions,
+.hero-facts {
+  opacity: 0;
+  animation: rise-in 0.9s var(--ease-out) forwards;
+}
+
+.hero-sub {
+  animation-delay: 1.15s;
+}
+
+.hero-tagline {
+  animation-delay: 1.4s;
+}
+
+.hero-lede {
+  animation-delay: 1.55s;
+}
+
+.hero-actions {
+  animation-delay: 1.7s;
+}
+
+.hero-facts {
+  animation-delay: 2s;
+}
+
+.hero-facts {
+  position: absolute;
+  inset: auto var(--gutter) 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.6rem;
+  color: var(--cream-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.hero-facts li + li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold-dark);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    padding-bottom: 3rem;
+  }
+
+  .hero-facts {
+    position: static;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2.5rem;
+  }
+
+  .hero-facts li + li::before {
+    display: none;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@keyframes sigil-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sigil-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sigil-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wordmark-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(10px) drop-shadow(0 6px 22px rgb(0 0 0 / 0.65));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0) drop-shadow(0 6px 22px rgb(0 0 0 / 0.65))
+      drop-shadow(0 0 28px rgb(200 170 110 / 0.22));
+  }
+}
+
+@keyframes wordmark-shimmer {
+  0%,
+  55% {
+    background-position:
+      150% 0,
+      0 0;
+  }
+
+  80%,
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark {
+    animation: wordmark-in 0.01ms forwards;
+  }
+
+  .sigil-spin,
+  .sigil-counter {
+    animation: sigil-fade 0.01ms forwards;
+  }
+}
