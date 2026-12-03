@@ -63,11 +63,12 @@
           <span>Loremaster</span>
         </a>
         <nav class="topbar-nav" aria-label="Các phần của trang">
-          <a href="#choi-thu">Chơi thử</a>
+          <a href="#y-tuong">Ý tưởng</a>
           <a href="#luat-choi">Luật chơi</a>
           <a href="#hinh-anh">Hình ảnh</a>
           <a href="#ky-thuat">Kỹ thuật</a>
           <a href="#lo-trinh">Lộ trình</a>
+          <a href="#choi-thu">Chơi thử</a>
         </nav>
         <a
           class="btn btn-ghost btn-small"
@@ -156,11 +157,12 @@
             đứng sau.
           </p>
           <p class="hero-lede">
-            Game suy luận trên web, mỗi người một lượt mỗi ngày. Bến cảng, kho
-            lưu trữ, nhân vật và vụ án đều là nội dung tự sáng tác.
+            Một game suy luận mỗi ngày, lấy cảm hứng từ Loldle. Thay vì đoán tên
+            qua vài thuộc tính, bạn giải một vụ án nhỏ trong thế giới mình tự
+            viết.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#choi-thu">Chơi thử vụ án</a>
+            <a class="btn btn-primary" href="#y-tuong">Khám phá trò chơi</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/JasonHo20004/loremaster"
@@ -177,187 +179,39 @@
         </ul>
       </section>
 
-      <!-- Playable demo -->
+      <!-- Idea: what the game is and where it came from -->
       <section
-        class="section section-demo"
-        id="choi-thu"
-        aria-labelledby="demo-title"
+        class="section section-idea"
+        id="y-tuong"
+        aria-labelledby="idea-title"
       >
-        <div class="wrap">
+        <div class="wrap idea">
           <header class="section-head">
-            <h2 id="demo-title">Vụ án mẫu: Chiếc chuông thứ chín</h2>
-            <p>
-              Đây là pack mẫu <em>The Aster Quay Ledger</em> trong repo, dịch
-              sang tiếng Việt và chạy ngay trên trình duyệt để bạn thử vòng
-              chơi. Luật đoán, mở bằng chứng và tính điểm giống hệt bản thật; ở
-              bản thật, server mới là bên quyết định thời gian và kết quả.
-            </p>
+            <h2 id="idea-title">Từ một trò đoán tên tướng</h2>
           </header>
-
-          <div class="board" data-demo>
-            <div class="board-status" aria-label="Trạng thái lượt chơi">
-              <div class="stat">
-                <span class="stat-label">Bằng chứng</span>
-                <span class="stat-value"
-                  ><span data-stat="level">0</span>/4</span
-                >
-                <span class="pips" data-pips="level" aria-hidden="true"></span>
-              </div>
-              <div class="stat">
-                <span class="stat-label">Sai ở tầng này</span>
-                <span class="stat-value"
-                  ><span data-stat="wrong-level">0</span>/3</span
-                >
-                <span
-                  class="pips pips-wrong"
-                  data-pips="wrong"
-                  aria-hidden="true"
-                ></span>
-              </div>
-              <div class="stat">
-                <span class="stat-label">Tổng lần sai</span>
-                <span class="stat-value" data-stat="wrong-total">0</span>
-              </div>
-              <div class="stat">
-                <span class="stat-label">Thời gian</span>
-                <span class="stat-value stat-clock" data-stat="clock"
-                  >00:00</span
-                >
-              </div>
-            </div>
-
-            <div class="board-body">
-              <article class="dossier" aria-labelledby="dossier-title">
-                <h3 class="dossier-title" id="dossier-title">
-                  <span lang="en">The Missing Ninth Bell</span>
-                  <small>Bến Aster Quay</small>
-                </h3>
-                <p class="dossier-briefing" data-briefing></p>
-                <ol
-                  class="evidence-list"
-                  data-evidence
-                  aria-label="Bằng chứng"
-                ></ol>
-              </article>
-
-              <div class="suspects-panel">
-                <h3 class="panel-title" id="suspects-title">
-                  Ai đã chuẩn bị cuốn sổ thay thế?
-                </h3>
-                <ul
-                  class="suspects"
-                  data-suspects
-                  aria-labelledby="suspects-title"
-                ></ul>
-                <div class="board-actions">
-                  <button
-                    class="btn btn-primary"
-                    type="button"
-                    data-action="accuse"
-                    disabled
-                  >
-                    Chọn một nghi phạm
-                  </button>
-                  <button
-                    class="btn btn-ghost"
-                    type="button"
-                    data-action="reveal"
-                  >
-                    Mở bằng chứng tiếp
-                  </button>
-                  <button
-                    class="btn btn-text"
-                    type="button"
-                    data-action="give-up"
-                  >
-                    Bỏ cuộc
-                  </button>
-                  <button
-                    class="btn btn-primary"
-                    type="button"
-                    data-action="restart"
-                    data-restart-inline
-                    hidden
-                  >
-                    Chơi lại
-                  </button>
-                </div>
-                <p
-                  class="board-log"
-                  data-log
-                  role="status"
-                  aria-live="polite"
-                ></p>
-              </div>
-            </div>
-
-            <div class="board-gate" data-gate>
-              <div class="gate-inner">
-                <svg
-                  class="gate-seal"
-                  viewBox="0 0 96 96"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <circle cx="48" cy="48" r="44" />
-                  <circle cx="48" cy="48" r="30" />
-                  <path d="M48 30 59 48 48 66 37 48Z" />
-                </svg>
-                <p class="gate-title">Hồ sơ đang niêm phong</p>
-                <p class="gate-text">
-                  Đồng hồ chỉ chạy khi bạn mở hồ sơ. Đọc trang này không tính là
-                  bắt đầu lượt chơi.
-                </p>
-                <button
-                  class="btn btn-primary"
-                  type="button"
-                  data-action="start"
-                >
-                  Mở hồ sơ
-                </button>
-              </div>
-            </div>
-
-            <div class="board-result" data-result hidden>
-              <div
-                class="result-inner"
-                role="dialog"
-                aria-modal="false"
-                aria-labelledby="result-title"
-                aria-describedby="result-sub"
-              >
-                <div class="result-rays" aria-hidden="true"></div>
-                <div
-                  class="result-crest"
-                  data-result-crest
-                  aria-hidden="true"
-                ></div>
-                <p class="result-title" id="result-title" data-result-title></p>
-                <p class="result-sub" id="result-sub" data-result-sub></p>
-                <dl class="result-score" data-result-score></dl>
-                <div class="result-actions">
-                  <button
-                    class="btn btn-primary"
-                    type="button"
-                    data-action="read-solution"
-                  >
-                    Xem lời giải
-                  </button>
-                  <button
-                    class="btn btn-ghost"
-                    type="button"
-                    data-action="restart"
-                  >
-                    Chơi lại
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div class="idea-body">
+            <p>
+              Mình nghiện Loldle: mỗi sáng mở ra, đoán một tướng Liên Minh Huyền
+              Thoại qua vài manh mối, so kết quả với bạn bè. Nhưng chơi lâu thì
+              thấy nó chủ yếu là dò thuộc tính. Mình muốn một thứ khiến người
+              chơi phải đọc và suy luận thật, giống làm thám tử hơn là giải đố
+              trắc nghiệm.
+            </p>
+            <p>
+              Loremaster ra đời từ đó. Mỗi ngày có đúng một vụ án: một đoạn hồ
+              sơ, bốn bằng chứng mở dần, và một câu hỏi duy nhất là
+              <em>ai đã làm chuyện này</em>. Đoán sớm thì danh hiệu cao, đoán
+              sai thì bằng chứng tiếp theo tự mở. Ai cũng chơi cùng một vụ trong
+              ngày nên bảng xếp hạng thật sự công bằng.
+            </p>
+            <p>
+              Ý tưởng ban đầu là lấy các bí ẩn từ lore Liên Minh. Đọc kỹ chính
+              sách của Riot thì game dùng IP của họ không được phép, nên mình
+              tách hẳn bộ máy chơi khỏi nội dung và tự viết một thế giới riêng:
+              bến cảng Aster Quay, kho lưu trữ thủy triều và những con người
+              sống quanh đó. Bộ máy vẫn giữ nguyên, chỉ cần thay kho truyện.
+            </p>
           </div>
-          <p class="demo-note">
-            Vụ án mẫu này cố ý dễ để minh họa vòng chơi. Ở bản thật, mỗi ngày có
-            một vụ án mới và bạn chỉ có một lượt.
-          </p>
         </div>
       </section>
 
@@ -888,6 +742,190 @@
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- Playable demo -->
+      <section
+        class="section section-demo"
+        id="choi-thu"
+        aria-labelledby="demo-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="demo-title">Đến lượt bạn: Chiếc chuông thứ chín</h2>
+            <p>
+              Đây là pack mẫu <em>The Aster Quay Ledger</em> trong repo, dịch
+              sang tiếng Việt và chạy ngay trên trình duyệt để bạn thử vòng
+              chơi. Luật đoán, mở bằng chứng và tính điểm giống hệt bản thật; ở
+              bản thật, server mới là bên quyết định thời gian và kết quả.
+            </p>
+          </header>
+
+          <div class="board" data-demo>
+            <div class="board-status" aria-label="Trạng thái lượt chơi">
+              <div class="stat">
+                <span class="stat-label">Bằng chứng</span>
+                <span class="stat-value"
+                  ><span data-stat="level">0</span>/4</span
+                >
+                <span class="pips" data-pips="level" aria-hidden="true"></span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Sai ở tầng này</span>
+                <span class="stat-value"
+                  ><span data-stat="wrong-level">0</span>/3</span
+                >
+                <span
+                  class="pips pips-wrong"
+                  data-pips="wrong"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Tổng lần sai</span>
+                <span class="stat-value" data-stat="wrong-total">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Thời gian</span>
+                <span class="stat-value stat-clock" data-stat="clock"
+                  >00:00</span
+                >
+              </div>
+            </div>
+
+            <div class="board-body">
+              <article class="dossier" aria-labelledby="dossier-title">
+                <h3 class="dossier-title" id="dossier-title">
+                  <span lang="en">The Missing Ninth Bell</span>
+                  <small>Bến Aster Quay</small>
+                </h3>
+                <p class="dossier-briefing" data-briefing></p>
+                <ol
+                  class="evidence-list"
+                  data-evidence
+                  aria-label="Bằng chứng"
+                ></ol>
+              </article>
+
+              <div class="suspects-panel">
+                <h3 class="panel-title" id="suspects-title">
+                  Ai đã chuẩn bị cuốn sổ thay thế?
+                </h3>
+                <ul
+                  class="suspects"
+                  data-suspects
+                  aria-labelledby="suspects-title"
+                ></ul>
+                <div class="board-actions">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="accuse"
+                    disabled
+                  >
+                    Chọn một nghi phạm
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                    data-action="reveal"
+                  >
+                    Mở bằng chứng tiếp
+                  </button>
+                  <button
+                    class="btn btn-text"
+                    type="button"
+                    data-action="give-up"
+                  >
+                    Bỏ cuộc
+                  </button>
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="restart"
+                    data-restart-inline
+                    hidden
+                  >
+                    Chơi lại
+                  </button>
+                </div>
+                <p
+                  class="board-log"
+                  data-log
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <div class="board-gate" data-gate>
+              <div class="gate-inner">
+                <svg
+                  class="gate-seal"
+                  viewBox="0 0 96 96"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="48" cy="48" r="44" />
+                  <circle cx="48" cy="48" r="30" />
+                  <path d="M48 30 59 48 48 66 37 48Z" />
+                </svg>
+                <p class="gate-title">Hồ sơ đang niêm phong</p>
+                <p class="gate-text">
+                  Đồng hồ chỉ chạy khi bạn mở hồ sơ. Đọc trang này không tính là
+                  bắt đầu lượt chơi.
+                </p>
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  data-action="start"
+                >
+                  Mở hồ sơ
+                </button>
+              </div>
+            </div>
+
+            <div class="board-result" data-result hidden>
+              <div
+                class="result-inner"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="result-title"
+                aria-describedby="result-sub"
+              >
+                <div class="result-rays" aria-hidden="true"></div>
+                <div
+                  class="result-crest"
+                  data-result-crest
+                  aria-hidden="true"
+                ></div>
+                <p class="result-title" id="result-title" data-result-title></p>
+                <p class="result-sub" id="result-sub" data-result-sub></p>
+                <dl class="result-score" data-result-score></dl>
+                <div class="result-actions">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="read-solution"
+                  >
+                    Xem lời giải
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                    data-action="restart"
+                  >
+                    Chơi lại
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">
+            Vụ án mẫu này cố ý dễ để minh họa vòng chơi. Ở bản thật, mỗi ngày có
+            một vụ án mới và bạn chỉ có một lượt.
+          </p>
         </div>
       </section>
     </main>
