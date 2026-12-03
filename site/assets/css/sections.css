@@ -870,3 +870,27 @@
     display: none;
   }
 }
+
+/* ---------- Idea ---------- */
+
+.idea-body {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 62ch;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.idea-body p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--gold-bright);
+  font-size: 3.3em;
+  line-height: 0.8;
+}
+
+.idea-body em {
+  color: var(--gold-bright);
+}
