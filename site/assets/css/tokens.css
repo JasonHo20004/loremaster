@@ -1,0 +1,62 @@
+/*
+ * Design tokens. Palette: hextech night (abyss blues), hammered gold and a
+ * single arcane teal for "live" magic. Red is reserved for wrong guesses and
+ * failed cases, never decoration.
+ */
+:root {
+  color-scheme: dark;
+
+  --abyss: #010a13;
+  --ink: #06111d;
+  --ink-raised: #0a1a29;
+  --hex-deep: #0a323c;
+  --cream: #f0e6d2;
+  --cream-muted: #a09b8c;
+  --gold: #c8aa6e;
+  --gold-bright: #e6cf98;
+  --gold-dark: #785a28;
+  --gold-shadow: #463714;
+  --teal: #0ac8b9;
+  --teal-dim: #0397ab;
+  --teal-ice: #cdfafa;
+  --blood: #e84057;
+  --blood-dark: #5b1420;
+  --parchment: #ebe0c4;
+  --parchment-ink: #2e2a1f;
+  --parchment-muted: #5f5743;
+
+  --grad-gold: linear-gradient(
+    180deg,
+    #f7efdc 0%,
+    #e6cf98 30%,
+    #c8aa6e 60%,
+    #8f6c31 100%
+  );
+  --grad-border: linear-gradient(180deg, #c8aa6e 0%, #785a28 100%);
+  --grad-hex: linear-gradient(180deg, #0a323c 0%, #061a22 100%);
+
+  --font-brand: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'EB Garamond', 'Palatino Linotype', Georgia, serif;
+  --font-body:
+    'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --step-3: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --step-hero: clamp(3rem, 0.8rem + 9.5vw, 9.5rem);
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --content: 76rem;
+  --section-space: clamp(4.5rem, 2.5rem + 5.5vw, 8rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 640ms;
+
+  --focus: 0 0 0 2px var(--abyss), 0 0 0 4px var(--teal);
+}

@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loremaster Daily Case — game suy luận mỗi ngày</title>
+    <meta
+      name="description"
+      content="Loremaster Daily Case: game suy luận trên web, mỗi ngày một vụ án. Đọc hồ sơ, mở dần bằng chứng và gọi đúng tên người cần tìm. Chơi thử ngay trên trang."
+    />
+    <meta name="theme-color" content="#010a13" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Loremaster Daily Case" />
+    <meta
+      property="og:description"
+      content="Game suy luận mỗi ngày với thế giới tự sáng tác. Prototype web chơi được ngay trên trình duyệt."
+    />
+    <meta
+      property="og:image"
+      content="https://jasonho20004.github.io/loremaster/assets/shots/active.webp"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/hero.css" />
+    <link rel="stylesheet" href="assets/css/demo.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+    <header class="topbar" data-topbar>
+      <div class="wrap topbar-inner">
+        <a
+          class="topbar-brand"
+          href="#dau-trang"
+          aria-label="Loremaster, về đầu trang"
+        >
+          <svg
+            class="brand-seal"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              class="seal-orbit"
+              d="M25 5 8 16v28l17 15m14-54 17 11v28L39 59M4 24v16m56-16v16"
+            />
+            <path class="seal-shield" d="m32 5 18 15v23L32 58 14 43V20Z" />
+            <path
+              class="seal-book"
+              d="M21.5 25.2c4.1-.5 7.6.8 10.5 3.5 2.9-2.7 6.4-4 10.5-3.5v14.6c-4.1-.5-7.6.8-10.5 3.5-2.9-2.7-6.4-4-10.5-3.5Zm10.5 3.5v14.6"
+            />
+            <path class="seal-spark" d="m32 12 4 6-4 6-4-6Z" />
+          </svg>
+          <span>Loremaster</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Các phần của trang">
+          <a href="#choi-thu">Chơi thử</a>
+          <a href="#luat-choi">Luật chơi</a>
+          <a href="#hinh-anh">Hình ảnh</a>
+          <a href="#ky-thuat">Kỹ thuật</a>
+          <a href="#lo-trinh">Lộ trình</a>
+        </nav>
+        <a
+          class="btn btn-ghost btn-small"
+          href="https://github.com/JasonHo20004/loremaster"
+        >
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <main id="noi-dung" tabindex="-1">
+      <!-- Hero: the one orchestrated page-load moment. -->
+      <section class="hero" id="dau-trang" aria-labelledby="hero-title">
+        <canvas class="hero-motes" data-motes aria-hidden="true"></canvas>
+        <svg
+          class="hero-sigil"
+          viewBox="0 0 600 600"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <radialGradient id="sigil-core" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#0ac8b9" stop-opacity=".22" />
+              <stop offset=".55" stop-color="#0397ab" stop-opacity=".07" />
+              <stop offset="1" stop-color="#010a13" stop-opacity="0" />
+            </radialGradient>
+            <g id="rune-a"><path d="M-4-12v24m0-18 9 6-9 6" /></g>
+            <g id="rune-b"><path d="m-8-2 8-10 8 10M0-12v24" /></g>
+            <g id="rune-c"><path d="m0-11 9 9-9 9-9-9Zm0-6v6m0 18v6" /></g>
+            <g id="rune-d"><path d="M-9-4h18M0-12v24m-6-6 6 6 6-6" /></g>
+          </defs>
+          <circle cx="300" cy="300" r="300" fill="url(#sigil-core)" />
+          <g class="sigil-draw">
+            <circle
+              class="ring ring-outer"
+              cx="300"
+              cy="300"
+              r="286"
+              pathLength="1"
+            />
+            <circle
+              class="ring ring-inner"
+              cx="300"
+              cy="300"
+              r="214"
+              pathLength="1"
+            />
+            <polygon
+              class="ring ring-hex"
+              points="300,118 457.6,209 457.6,391 300,482 142.4,391 142.4,209"
+              pathLength="1"
+            />
+          </g>
+          <g class="sigil-spin">
+            <circle class="ring-ticks" cx="300" cy="300" r="268" />
+            <g class="runes" transform="translate(300 300)">
+              <use href="#rune-a" transform="rotate(0) translate(0 -244)" />
+              <use href="#rune-b" transform="rotate(30) translate(0 -244)" />
+              <use href="#rune-c" transform="rotate(60) translate(0 -244)" />
+              <use href="#rune-d" transform="rotate(90) translate(0 -244)" />
+              <use href="#rune-a" transform="rotate(120) translate(0 -244)" />
+              <use href="#rune-b" transform="rotate(150) translate(0 -244)" />
+              <use href="#rune-c" transform="rotate(180) translate(0 -244)" />
+              <use href="#rune-d" transform="rotate(210) translate(0 -244)" />
+              <use href="#rune-a" transform="rotate(240) translate(0 -244)" />
+              <use href="#rune-b" transform="rotate(270) translate(0 -244)" />
+              <use href="#rune-c" transform="rotate(300) translate(0 -244)" />
+              <use href="#rune-d" transform="rotate(330) translate(0 -244)" />
+            </g>
+          </g>
+          <g class="sigil-counter">
+            <polygon
+              class="ring-diamond"
+              points="300,176 424,300 300,424 176,300"
+            />
+          </g>
+        </svg>
+
+        <div class="hero-content">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-wordmark">Loremaster</span>
+            <span class="hero-sub">Daily Case</span>
+          </h1>
+          <p class="hero-tagline">
+            Đọc hồ sơ niêm phong, mở từng bằng chứng, rồi gọi đúng tên người
+            đứng sau.
+          </p>
+          <p class="hero-lede">
+            Game suy luận trên web, mỗi người một lượt mỗi ngày. Bến cảng, kho
+            lưu trữ, nhân vật và vụ án đều là nội dung tự sáng tác.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#choi-thu">Chơi thử vụ án</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/JasonHo20004/loremaster"
+            >
+              Xem mã nguồn
+            </a>
+          </div>
+        </div>
+
+        <ul class="hero-facts" aria-label="Tóm tắt dự án">
+          <li>Prototype web đang phát triển</li>
+          <li>Chơi ngay, không cần tài khoản</li>
+          <li>Thế giới và vụ án tự sáng tác</li>
+        </ul>
+      </section>
+
+      <!-- Playable demo -->
+      <section
+        class="section section-demo"
+        id="choi-thu"
+        aria-labelledby="demo-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="demo-title">Vụ án mẫu: Chiếc chuông thứ chín</h2>
+            <p>
+              Đây là pack mẫu <em>The Aster Quay Ledger</em> trong repo, dịch
+              sang tiếng Việt và chạy ngay trên trình duyệt để bạn thử vòng
+              chơi. Luật đoán, mở bằng chứng và tính điểm giống hệt bản thật; ở
+              bản thật, server mới là bên quyết định thời gian và kết quả.
+            </p>
+          </header>
+
+          <div class="board" data-demo>
+            <div class="board-status" aria-label="Trạng thái lượt chơi">
+              <div class="stat">
+                <span class="stat-label">Bằng chứng</span>
+                <span class="stat-value"
+                  ><span data-stat="level">0</span>/4</span
+                >
+                <span class="pips" data-pips="level" aria-hidden="true"></span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Sai ở tầng này</span>
+                <span class="stat-value"
+                  ><span data-stat="wrong-level">0</span>/3</span
+                >
+                <span
+                  class="pips pips-wrong"
+                  data-pips="wrong"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Tổng lần sai</span>
+                <span class="stat-value" data-stat="wrong-total">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Thời gian</span>
+                <span class="stat-value stat-clock" data-stat="clock"
+                  >00:00</span
+                >
+              </div>
+            </div>
+
+            <div class="board-body">
+              <article class="dossier" aria-labelledby="dossier-title">
+                <h3 class="dossier-title" id="dossier-title">
+                  <span lang="en">The Missing Ninth Bell</span>
+                  <small>Bến Aster Quay</small>
+                </h3>
+                <p class="dossier-briefing" data-briefing></p>
+                <ol
+                  class="evidence-list"
+                  data-evidence
+                  aria-label="Bằng chứng"
+                ></ol>
+              </article>
+
+              <div class="suspects-panel">
+                <h3 class="panel-title" id="suspects-title">
+                  Ai đã chuẩn bị cuốn sổ thay thế?
+                </h3>
+                <ul
+                  class="suspects"
+                  data-suspects
+                  aria-labelledby="suspects-title"
+                ></ul>
+                <div class="board-actions">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="accuse"
+                    disabled
+                  >
+                    Chọn một nghi phạm
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                    data-action="reveal"
+                  >
+                    Mở bằng chứng tiếp
+                  </button>
+                  <button
+                    class="btn btn-text"
+                    type="button"
+                    data-action="give-up"
+                  >
+                    Bỏ cuộc
+                  </button>
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="restart"
+                    data-restart-inline
+                    hidden
+                  >
+                    Chơi lại
+                  </button>
+                </div>
+                <p
+                  class="board-log"
+                  data-log
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <div class="board-gate" data-gate>
+              <div class="gate-inner">
+                <svg
+                  class="gate-seal"
+                  viewBox="0 0 96 96"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="48" cy="48" r="44" />
+                  <circle cx="48" cy="48" r="30" />
+                  <path d="M48 30 59 48 48 66 37 48Z" />
+                </svg>
+                <p class="gate-title">Hồ sơ đang niêm phong</p>
+                <p class="gate-text">
+                  Đồng hồ chỉ chạy khi bạn mở hồ sơ. Đọc trang này không tính là
+                  bắt đầu lượt chơi.
+                </p>
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  data-action="start"
+                >
+                  Mở hồ sơ
+                </button>
+              </div>
+            </div>
+
+            <div class="board-result" data-result hidden>
+              <div
+                class="result-inner"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="result-title"
+                aria-describedby="result-sub"
+              >
+                <div class="result-rays" aria-hidden="true"></div>
+                <div
+                  class="result-crest"
+                  data-result-crest
+                  aria-hidden="true"
+                ></div>
+                <p class="result-title" id="result-title" data-result-title></p>
+                <p class="result-sub" id="result-sub" data-result-sub></p>
+                <dl class="result-score" data-result-score></dl>
+                <div class="result-actions">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-action="read-solution"
+                  >
+                    Xem lời giải
+                  </button>
+                  <button
+                    class="btn btn-ghost"
+                    type="button"
+                    data-action="restart"
+                  >
+                    Chơi lại
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">
+            Vụ án mẫu này cố ý dễ để minh họa vòng chơi. Ở bản thật, mỗi ngày có
+            một vụ án mới và bạn chỉ có một lượt.
+          </p>
+        </div>
+      </section>
+
+      <!-- Rules: five tiers of evidence, one rank per tier. -->
+      <section
+        class="section section-rules"
+        id="luat-choi"
+        aria-labelledby="rules-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="rules-title">Năm tầng manh mối, năm bậc danh hiệu</h2>
+            <p>
+              Giải càng sớm, danh hiệu càng cao. Mỗi tầng cho ba lần đoán; sai
+              đủ ba lần thì tầng kế tiếp tự mở.
+            </p>
+          </header>
+
+          <ol class="tiers" data-tiers>
+            <li class="tier" data-tier="0">
+              <div class="tier-crest" data-crest="0" aria-hidden="true"></div>
+              <p class="tier-level">Chỉ có hồ sơ</p>
+              <p class="tier-rank" lang="en">Cold Case Solve</p>
+              <p class="tier-score">1200 điểm</p>
+              <span class="tier-pips" aria-label="3 lần đoán"
+                ><i></i><i></i><i></i
+              ></span>
+            </li>
+            <li class="tier" data-tier="1">
+              <div class="tier-crest" data-crest="1" aria-hidden="true"></div>
+              <p class="tier-level">Bằng chứng I</p>
+              <p class="tier-rank" lang="en">Loremaster</p>
+              <p class="tier-score">1000 điểm</p>
+              <span class="tier-pips" aria-label="3 lần đoán"
+                ><i></i><i></i><i></i
+              ></span>
+            </li>
+            <li class="tier" data-tier="2">
+              <div class="tier-crest" data-crest="2" aria-hidden="true"></div>
+              <p class="tier-level">Bằng chứng II</p>
+              <p class="tier-rank" lang="en">Investigator</p>
+              <p class="tier-score">750 điểm</p>
+              <span class="tier-pips" aria-label="3 lần đoán"
+                ><i></i><i></i><i></i
+              ></span>
+            </li>
+            <li class="tier" data-tier="3">
+              <div class="tier-crest" data-crest="3" aria-hidden="true"></div>
+              <p class="tier-level">Bằng chứng III</p>
+              <p class="tier-rank" lang="en">Detective</p>
+              <p class="tier-score">500 điểm</p>
+              <span class="tier-pips" aria-label="3 lần đoán"
+                ><i></i><i></i><i></i
+              ></span>
+            </li>
+            <li class="tier" data-tier="4">
+              <div class="tier-crest" data-crest="4" aria-hidden="true"></div>
+              <p class="tier-level">Bằng chứng IV</p>
+              <p class="tier-rank" lang="en">Case Closed</p>
+              <p class="tier-score">250 điểm</p>
+              <span class="tier-pips" aria-label="3 lần đoán"
+                ><i></i><i></i><i></i
+              ></span>
+            </li>
+          </ol>
+
+          <div class="rules-grid">
+            <div class="formula">
+              <h3>Cách tính điểm</h3>
+              <p class="formula-line">
+                <span>điểm tầng</span><b>−</b><span>40 × tổng lần sai</span
+                ><b>+</b><span>thưởng tốc độ</span>
+              </p>
+              <table class="bonus-table">
+                <caption>
+                  Thưởng tốc độ, tính từ lúc mở hồ sơ
+                </caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Trong 30 giây</th>
+                    <td>+150</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trong 1 phút</th>
+                    <td>+100</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trong 2 phút</th>
+                    <td>+60</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Trong 5 phút</th>
+                    <td>+25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="rule-list">
+              <li>
+                <h3>Mở sớm có giá</h3>
+                <p>
+                  Tự mở bằng chứng tiếp theo sẽ bỏ các lượt đoán còn lại ở tầng
+                  hiện tại. Sai lần thứ ba ở tầng cuối là hết lượt, tối đa 15
+                  lần sai.
+                </p>
+              </li>
+              <li>
+                <h3>Bảng xếp hạng công bằng</h3>
+                <p>
+                  Xếp theo tầng giải được, rồi số lần sai, rồi thời gian. Không
+                  xếp theo tổng điểm. Ai trùng cả ba thì đồng hạng.
+                </p>
+              </li>
+              <li>
+                <h3>Chuỗi ngày và kiến thức vùng</h3>
+                <p>
+                  Một ngày được tính khi bạn gửi ít nhất một lần đoán. Kết quả
+                  từng vụ cộng dồn vào độ am hiểu của bạn với từng vùng đất.
+                </p>
+              </li>
+              <li>
+                <h3>Ngày theo giờ UTC</h3>
+                <p>Vụ án đổi lúc 00:00 UTC, tức 7 giờ sáng ở Việt Nam.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real screenshots -->
+      <section
+        class="section section-gallery"
+        id="hinh-anh"
+        aria-labelledby="gallery-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="gallery-title">Giao diện thật của game</h2>
+            <p>
+              Ảnh chụp từ bản build web hiện tại, chạy với API giả lập dữ liệu
+              của pack mẫu. Giao diện game bằng tiếng Anh.
+            </p>
+          </header>
+
+          <div class="gallery" data-gallery>
+            <div
+              class="gallery-tabs"
+              role="tablist"
+              aria-label="Màn hình trong game"
+            >
+              <button
+                role="tab"
+                type="button"
+                id="tab-start"
+                aria-controls="gallery-stage"
+                aria-selected="true"
+                data-shot="start"
+              >
+                Mở hồ sơ
+              </button>
+              <button
+                role="tab"
+                type="button"
+                id="tab-active"
+                aria-controls="gallery-stage"
+                aria-selected="false"
+                tabindex="-1"
+                data-shot="active"
+              >
+                Đang điều tra
+              </button>
+              <button
+                role="tab"
+                type="button"
+                id="tab-solved"
+                aria-controls="gallery-stage"
+                aria-selected="false"
+                tabindex="-1"
+                data-shot="solved"
+              >
+                Kết quả
+              </button>
+              <button
+                role="tab"
+                type="button"
+                id="tab-profile"
+                aria-controls="gallery-stage"
+                aria-selected="false"
+                tabindex="-1"
+                data-shot="profile"
+              >
+                Hồ sơ người chơi
+              </button>
+              <button
+                role="tab"
+                type="button"
+                id="tab-ledger"
+                aria-controls="gallery-stage"
+                aria-selected="false"
+                tabindex="-1"
+                data-shot="ledger"
+              >
+                Bảng xếp hạng
+              </button>
+            </div>
+
+            <div
+              class="gallery-stage"
+              id="gallery-stage"
+              role="tabpanel"
+              tabindex="0"
+              aria-labelledby="tab-start"
+            >
+              <figure class="shot-frame">
+                <img
+                  data-shot-img
+                  src="assets/shots/start.webp"
+                  width="1440"
+                  height="900"
+                  alt="Màn hình mở đầu: hồ sơ niêm phong với nút Start investigation."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="phone-frame" aria-hidden="true">
+                <img
+                  data-phone-img
+                  src="assets/shots/mobile-active.webp"
+                  width="780"
+                  height="1688"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <p class="gallery-caption" data-shot-caption>
+                Trước khi bấm bắt đầu, game chỉ cho xem hồ sơ đang niêm phong.
+                Tải trang hay refresh không làm đồng hồ chạy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering -->
+      <section
+        class="section section-tech"
+        id="ky-thuat"
+        aria-labelledby="tech-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="tech-title">Phía sau màn chơi</h2>
+            <p>
+              Game nhỏ, nhưng được xây như một hệ thống thật: mọi kết quả do
+              server quyết định, mọi thay đổi đều phải qua kiểm thử tự động.
+            </p>
+          </header>
+
+          <div class="tech-grid">
+            <figure class="arch">
+              <div class="arch-scroll">
+                <svg
+                  class="arch-svg"
+                  viewBox="0 0 720 400"
+                  role="img"
+                  aria-labelledby="arch-title arch-desc"
+                >
+                  <title id="arch-title">Sơ đồ kiến trúc Loremaster</title>
+                  <desc id="arch-desc">
+                    Trình duyệt chạy React gọi API Express. API đọc ghi
+                    PostgreSQL, nguồn dữ liệu chính thức duy nhất. API đẩy job
+                    qua Redis và BullMQ cho worker làm nóng cache. Queue
+                    observer đọc Redis và xuất metrics cho Prometheus.
+                  </desc>
+                  <defs>
+                    <path id="p-web-api" d="M150 110H290" />
+                    <path id="p-api-db" d="M430 110H570" />
+                    <path id="p-api-redis" d="M360 150V250" />
+                    <path id="p-redis-worker" d="M430 290H570" />
+                    <path id="p-redis-obs" d="M290 290H150" />
+                  </defs>
+                  <g class="arch-links">
+                    <use class="link-game" href="#p-web-api" />
+                    <use class="link-game" href="#p-api-db" />
+                    <use class="link-cache" href="#p-api-redis" />
+                    <use class="link-cache" href="#p-redis-worker" />
+                    <use class="link-cache" href="#p-redis-obs" />
+                    <path class="link-read" d="M640 250V150" />
+                  </g>
+                  <g class="arch-nodes">
+                    <g class="arch-node">
+                      <rect x="10" y="70" width="140" height="80" />
+                      <text x="80" y="104">Trình duyệt</text>
+                      <text class="arch-sub" x="80" y="126">React + Vite</text>
+                    </g>
+                    <g class="arch-node arch-node-core">
+                      <rect x="290" y="70" width="140" height="80" />
+                      <text x="360" y="104">API</text>
+                      <text class="arch-sub" x="360" y="126">Express 5</text>
+                    </g>
+                    <g class="arch-node arch-node-truth">
+                      <rect x="570" y="70" width="140" height="80" />
+                      <text x="640" y="104">PostgreSQL</text>
+                      <text class="arch-sub" x="640" y="126">
+                        nguồn sự thật
+                      </text>
+                    </g>
+                    <g class="arch-node">
+                      <rect x="290" y="250" width="140" height="80" />
+                      <text x="360" y="284">Redis</text>
+                      <text class="arch-sub" x="360" y="306">
+                        cache + BullMQ
+                      </text>
+                    </g>
+                    <g class="arch-node">
+                      <rect x="570" y="250" width="140" height="80" />
+                      <text x="640" y="284">Worker</text>
+                      <text class="arch-sub" x="640" y="306">
+                        làm nóng cache
+                      </text>
+                    </g>
+                    <g class="arch-node">
+                      <rect x="10" y="250" width="140" height="80" />
+                      <text x="80" y="284">Observer</text>
+                      <text class="arch-sub" x="80" y="306">metrics</text>
+                    </g>
+                  </g>
+                  <g class="arch-packets" aria-hidden="true">
+                    <circle r="4">
+                      <animateMotion dur="2.4s" repeatCount="indefinite">
+                        <mpath href="#p-web-api" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="4">
+                      <animateMotion
+                        dur="2.4s"
+                        begin="1.2s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p-api-db" />
+                      </animateMotion>
+                    </circle>
+                    <circle class="packet-teal" r="3.5">
+                      <animateMotion
+                        dur="3s"
+                        begin=".6s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p-api-redis" />
+                      </animateMotion>
+                    </circle>
+                    <circle class="packet-teal" r="3.5">
+                      <animateMotion
+                        dur="3s"
+                        begin="2s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p-redis-worker" />
+                      </animateMotion>
+                    </circle>
+                    <circle class="packet-teal" r="3.5">
+                      <animateMotion
+                        dur="3.6s"
+                        begin="1s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p-redis-obs" />
+                      </animateMotion>
+                    </circle>
+                  </g>
+                  <text class="arch-note" x="628" y="205">
+                    đọc nội dung đã publish
+                  </text>
+                </svg>
+              </div>
+              <p class="arch-hint">Vuốt ngang để xem cả sơ đồ.</p>
+              <figcaption>
+                Monorepo TypeScript: 4 ứng dụng và 7 package dùng chung. Đường
+                vàng là dữ liệu game, đường xanh là cache và hàng đợi có thể
+                dựng lại.
+              </figcaption>
+            </figure>
+
+            <ul class="laws">
+              <li>
+                <h3>Không gian lận được từ trình duyệt</h3>
+                <p>
+                  Khi lượt chơi còn mở, đáp án, bằng chứng chưa mở và lời giải
+                  không bao giờ rời server. CI quét bundle web để chắc chắn điều
+                  đó.
+                </p>
+              </li>
+              <li>
+                <h3>Đồng hồ thuộc về database</h3>
+                <p>
+                  Thời gian lấy từ PostgreSQL sau khi khóa lượt chơi. Refresh,
+                  đổi tab hay mạng chậm đều không reset hay tạm dừng.
+                </p>
+              </li>
+              <li>
+                <h3>Bấm hai lần vẫn tính một</h3>
+                <p>
+                  Mỗi thao tác mang idempotency key và version. Gửi lại khi mất
+                  mạng không trừ thêm lượt đoán.
+                </p>
+              </li>
+              <li>
+                <h3>Mất Redis không mất kết quả</h3>
+                <p>
+                  PostgreSQL là nguồn sự thật duy nhất. Redis chỉ giữ cache và
+                  hàng đợi; hỏng thì game vẫn chơi tiếp.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <ul class="craft">
+            <li>
+              <b>6 container image</b>
+              <span>dựng từ allowlist, có SBOM và quét lỗ hổng</span>
+            </li>
+            <li>
+              <b>kind + Helm + Argo CD</b>
+              <span>Kubernetes local với GitOps, tự sửa drift</span>
+            </li>
+            <li>
+              <b>axe + Playwright</b>
+              <span
+                >kiểm tra accessibility và hành trình người chơi trên
+                Chromium</span
+              >
+            </li>
+            <li>
+              <b>369 test</b>
+              <span>trong lần verify toàn repo ngày 01/10/2026</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section
+        class="section section-roadmap"
+        id="lo-trinh"
+        aria-labelledby="roadmap-title"
+      >
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="roadmap-title">Mười hai chặng phát triển</h2>
+            <p>
+              Mỗi chặng chỉ được tính xong khi có hồ sơ nghiệm thu và CI chạy
+              qua. Hiện đã qua chín chặng.
+            </p>
+          </header>
+
+          <ol class="track" data-track>
+            <li class="stage is-done">
+              <span class="stage-id">S1</span
+              ><span class="stage-name"
+                >Phạm vi, luật chơi, quyết định kiến trúc</span
+              >
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S2</span
+              ><span class="stage-name">Monorepo và toolchain cố định</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S3</span
+              ><span class="stage-name">CI cho pull request</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S4</span
+              ><span class="stage-name">Luật game và database</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S5</span
+              ><span class="stage-name">HTTP API và bảo mật phiên</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S6</span
+              ><span class="stage-name">Giao diện web</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S7</span
+              ><span class="stage-name">Cache và worker</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S8</span
+              ><span class="stage-name">Đóng gói container</span>
+            </li>
+            <li class="stage is-done">
+              <span class="stage-id">S9</span
+              ><span class="stage-name">Kubernetes local và GitOps</span>
+            </li>
+            <li class="stage is-current" aria-current="step">
+              <span class="stage-id">S10</span
+              ><span class="stage-name">Giám sát và cảnh báo</span>
+            </li>
+            <li class="stage">
+              <span class="stage-id">S11</span
+              ><span class="stage-name">Chuẩn bị hạ tầng cloud</span>
+            </li>
+            <li class="stage">
+              <span class="stage-id">S12</span
+              ><span class="stage-name">Lab trên AWS</span>
+            </li>
+          </ol>
+          <ul class="track-legend" aria-label="Chú thích">
+            <li class="legend-done">Đã nghiệm thu</li>
+            <li class="legend-current">Đang làm</li>
+            <li class="legend-next">Chưa bắt đầu</li>
+          </ul>
+
+          <div class="next">
+            <h3>Hướng đi tiếp cho phần game</h3>
+            <ul>
+              <li>
+                Thêm các pack vụ án tự sáng tác để lấp lịch chơi hằng ngày.
+              </li>
+              <li>
+                Quy trình biên tập và publish nội dung có người chịu trách
+                nhiệm.
+              </li>
+              <li>
+                Bản dịch giao diện và cải thiện trải nghiệm từ phản hồi người
+                chơi thật.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <p class="footer-wordmark">Loremaster</p>
+          <p>
+            Prototype đang phát triển. Mã nguồn mở theo giấy phép MIT, thực hiện
+            bởi Ho Thanh Dat.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href="https://github.com/JasonHo20004/loremaster"
+              >Mã nguồn trên GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/JasonHo20004/loremaster/blob/main/docs/architecture/game-rules.md"
+            >
+              Luật chơi chi tiết
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/JasonHo20004/loremaster/tree/main/docs/adr"
+            >
+              Các quyết định kiến trúc
+            </a>
+          </li>
+        </ul>
+        <p class="footer-note">
+          Phong cách trang lấy cảm hứng từ thẩm mỹ fantasy của các game MOBA.
+          Toàn bộ nhân vật, bối cảnh, vụ án và hình vẽ đều tự sáng tác; dự án
+          không liên kết với Riot Games và không dùng tài sản của League of
+          Legends.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
