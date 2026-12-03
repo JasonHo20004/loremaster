@@ -208,10 +208,64 @@
               Ý tưởng ban đầu là lấy các bí ẩn từ lore Liên Minh. Đọc kỹ chính
               sách của Riot thì game dùng IP của họ không được phép, nên mình
               tách hẳn bộ máy chơi khỏi nội dung và tự viết một thế giới riêng:
-              bến cảng Aster Quay, kho lưu trữ thủy triều và những con người
+              bến cảng Aster Quay, ngọn hải đăng, kho lưu trữ và những con người
               sống quanh đó. Bộ máy vẫn giữ nguyên, chỉ cần thay kho truyện.
             </p>
           </div>
+          <figure class="idea-figure" aria-labelledby="idea-fig-cap">
+            <svg viewBox="0 0 420 460" aria-hidden="true" focusable="false">
+              <g class="if-col">
+                <text class="if-label" x="105" y="24">
+                  Đoán theo thuộc tính
+                </text>
+                <g class="if-grid">
+                  <rect x="20" y="44" width="36" height="36" class="c-no" />
+                  <rect x="62" y="44" width="36" height="36" class="c-ok" />
+                  <rect x="104" y="44" width="36" height="36" class="c-near" />
+                  <rect x="146" y="44" width="36" height="36" class="c-no" />
+                  <rect x="20" y="86" width="36" height="36" class="c-ok" />
+                  <rect x="62" y="86" width="36" height="36" class="c-ok" />
+                  <rect x="104" y="86" width="36" height="36" class="c-no" />
+                  <rect x="146" y="86" width="36" height="36" class="c-near" />
+                  <rect x="20" y="128" width="36" height="36" class="c-ok" />
+                  <rect x="62" y="128" width="36" height="36" class="c-ok" />
+                  <rect x="104" y="128" width="36" height="36" class="c-ok" />
+                  <rect x="146" y="128" width="36" height="36" class="c-ok" />
+                </g>
+                <text class="if-note" x="105" y="192">
+                  dò từng cột cho tới khi khớp
+                </text>
+              </g>
+              <path class="if-arrow" d="M105 214v34m-8-8 8 8 8-8" />
+              <g class="if-dossier">
+                <rect x="40" y="262" width="340" height="180" />
+                <text class="if-label if-label-dark" x="210" y="292">
+                  Suy luận theo bằng chứng
+                </text>
+                <g class="if-ev">
+                  <circle cx="72" cy="322" r="11" />
+                  <path d="M92 322h150" />
+                </g>
+                <g class="if-ev">
+                  <circle cx="72" cy="354" r="11" />
+                  <path d="M92 354h190" />
+                </g>
+                <g class="if-ev is-sealed">
+                  <circle cx="72" cy="386" r="11" />
+                  <path d="M92 386h120" />
+                </g>
+                <g class="if-ev is-sealed">
+                  <circle cx="72" cy="418" r="11" />
+                  <path d="M92 418h170" />
+                </g>
+                <text class="if-who" x="330" y="390">Ai?</text>
+              </g>
+            </svg>
+            <figcaption id="idea-fig-cap">
+              Loldle: đoán qua bảng thuộc tính. Loremaster: đọc hồ sơ, mở dần
+              bằng chứng, rồi gọi tên người đứng sau.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -753,12 +807,12 @@
       >
         <div class="wrap">
           <header class="section-head">
-            <h2 id="demo-title">Đến lượt bạn: Chiếc chuông thứ chín</h2>
+            <h2 id="demo-title">Đến lượt bạn: Ngọn hải đăng tắt lúc nửa đêm</h2>
             <p>
-              Đây là pack mẫu <em>The Aster Quay Ledger</em> trong repo, dịch
-              sang tiếng Việt và chạy ngay trên trình duyệt để bạn thử vòng
-              chơi. Luật đoán, mở bằng chứng và tính điểm giống hệt bản thật; ở
-              bản thật, server mới là bên quyết định thời gian và kết quả.
+              Một vụ án viết riêng cho trang này, cùng thế giới Aster Quay với
+              game. Đọc hồ sơ, chọn nghi phạm hoặc mở thêm bằng chứng. Luật đoán
+              và tính điểm giống hệt bản thật; ở bản thật, server mới là bên
+              quyết định.
             </p>
           </header>
 
@@ -797,7 +851,7 @@
             <div class="board-body">
               <article class="dossier" aria-labelledby="dossier-title">
                 <h3 class="dossier-title" id="dossier-title">
-                  <span lang="en">The Missing Ninth Bell</span>
+                  <span>Ngọn hải đăng tắt lúc nửa đêm</span>
                   <small>Bến Aster Quay</small>
                 </h3>
                 <p class="dossier-briefing" data-briefing></p>
@@ -810,7 +864,7 @@
 
               <div class="suspects-panel">
                 <h3 class="panel-title" id="suspects-title">
-                  Ai đã chuẩn bị cuốn sổ thay thế?
+                  Ai đã tắt ngọn hải đăng?
                 </h3>
                 <ul
                   class="suspects"
@@ -923,7 +977,7 @@
             </div>
           </div>
           <p class="demo-note">
-            Vụ án mẫu này cố ý dễ để minh họa vòng chơi. Ở bản thật, mỗi ngày có
+            Vụ án này ngắn để bạn làm quen vòng chơi. Ở bản thật, mỗi ngày có
             một vụ án mới và bạn chỉ có một lượt.
           </p>
         </div>
