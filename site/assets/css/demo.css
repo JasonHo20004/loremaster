@@ -137,7 +137,7 @@
   padding-bottom: 0.9rem;
   border-bottom: 1px solid rgb(120 90 40 / 0.35);
   color: #3a2f18;
-  font-family: var(--font-brand);
+  font-family: var(--font-display);
   font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
   font-weight: 700;
   letter-spacing: 0.04em;
