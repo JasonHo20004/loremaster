@@ -1,0 +1,406 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      rgb(10 50 60 / 0.35) 0%,
+      transparent 60%
+    ),
+    var(--abyss);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration-color: rgb(200 170 110 / 0.45);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cream);
+  text-decoration-color: currentColor;
+}
+
+/* Transparent outline keeps a visible ring in forced-colors mode. */
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus);
+}
+
+main:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ink-raised);
+  color: var(--cream);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-base) ease,
+    border-color var(--dur-base) ease;
+}
+
+.topbar[data-scrolled='true'] {
+  background: rgb(1 10 19 / 0.88);
+  border-bottom-color: rgb(120 90 40 / 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4rem;
+}
+
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-bright);
+  font-family: var(--font-brand);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-seal {
+  width: 2.1rem;
+  height: 2.1rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seal-orbit {
+  stroke: var(--gold-dark);
+  stroke-width: 2;
+}
+
+.seal-shield {
+  fill: var(--ink-raised);
+  stroke: var(--gold);
+  stroke-width: 2.4;
+}
+
+.seal-book {
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+
+.seal-spark {
+  fill: var(--teal);
+}
+
+.topbar-nav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-inline: auto;
+}
+
+.topbar-nav a {
+  position: relative;
+  padding-block: 0.4rem;
+  color: var(--cream-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.topbar-nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--grad-border);
+  transform: scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.topbar-nav a:hover {
+  color: var(--cream);
+}
+
+.topbar-nav a:hover::after,
+.topbar-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.topbar-nav a[aria-current] {
+  color: var(--gold-bright);
+}
+
+.topbar .btn-small {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 60rem) {
+  .topbar .btn-small {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .topbar-nav {
+    display: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.6rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-image: var(--grad-border) 1;
+  background: transparent;
+  color: var(--cream);
+  font: 600 0.875rem/1.2 var(--font-body);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-base) ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(240 230 210 / 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: translateX(110%);
+  transition: transform 700ms var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--grad-hex);
+  color: var(--teal-ice);
+  box-shadow: inset 0 0 18px rgb(10 200 185 / 0.18);
+}
+
+.btn-primary:hover {
+  color: #fff;
+  border-image: linear-gradient(180deg, #f0e6d2, #c8aa6e) 1;
+  box-shadow:
+    inset 0 0 24px rgb(10 200 185 / 0.4),
+    0 0 22px rgb(10 200 185 / 0.35);
+}
+
+.btn-primary:active {
+  box-shadow: inset 0 0 30px rgb(10 200 185 / 0.55);
+}
+
+.btn-ghost {
+  background: rgb(1 10 19 / 0.55);
+}
+
+.btn-ghost:hover {
+  background: rgb(200 170 110 / 0.1);
+  color: var(--gold-bright);
+}
+
+.btn-small {
+  min-height: 2.25rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.75rem;
+}
+
+.btn-text {
+  border: 0;
+  border-image: none;
+  color: var(--cream-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+}
+
+.btn-text::before {
+  display: none;
+}
+
+.btn-text:hover {
+  color: var(--blood);
+  text-decoration-color: currentColor;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.btn:disabled::before {
+  display: none;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section-head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature divider: diamond, then a gold rule that fades out. */
+.section-head h2::after {
+  content: '';
+  display: block;
+  width: min(100%, 22rem);
+  height: 12px;
+  margin-top: 1rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%23c8aa6e'/%3E%3Cpath d='M6 3.4 8.6 6 6 8.6 3.4 6Z' fill='%23010a13'/%3E%3C/svg%3E")
+      left center / 12px 12px no-repeat,
+    linear-gradient(90deg, #c8aa6e, rgb(120 90 40 / 0)) 18px center / 100% 1px
+      no-repeat;
+}
+
+.section-head p {
+  max-width: 62ch;
+  color: var(--cream-muted);
+  font-size: var(--step-1);
+}
+
+.section-head em {
+  color: var(--cream);
+}
+
+/* Gold-edged frame with small corner diamonds, shared by panels. */
+.frame {
+  position: relative;
+  border: 1px solid transparent;
+  border-image: var(--grad-border) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
