@@ -286,6 +286,55 @@ describe('real Redis role and runtime gate', () => {
     }
   }, 20_000)
 
+  it('releases every worker connection when a job outlives the drain budget', async () => {
+    const queueRedis = new Redis(adminUrl)
+    const queue = new Queue('loremaster-warm-v1', {
+      prefix: 'loremaster:v1:queue',
+      connection: queueRedis,
+    })
+    const stuckId = '99999999-9999-4999-8999-999999999999'
+    let started = false
+    let release: () => void = () => undefined
+    const worker = createWarmWorker(roleUrl('loremaster_worker'), 1, {
+      // Ignores its abort signal, so a graceful close cannot finish.
+      readIndex: () =>
+        new Promise((resolve) => {
+          started = true
+          release = () => resolve(undefined)
+        }),
+      writeIndex: async () => undefined,
+    })
+    const workerClients = async () =>
+      ((await admin.call('CLIENT', 'LIST')) as string)
+        .split('\n')
+        .filter((line) => / user=loremaster_worker(?: |$)/u.test(line)).length
+    try {
+      await worker.start()
+      await queue.add(
+        'warm-current-revision-v1',
+        { version: 1, revisionId: stuckId },
+        { jobId: warmJobId(stuckId), attempts: 3, stackTraceLimit: 0 },
+      )
+      await eventually(async () => started)
+      expect(await workerClients()).toBe(2)
+      await worker.stop()
+      await eventually(async () => (await workerClients()) === 0)
+    } finally {
+      release()
+      await queue.close()
+      queueRedis.disconnect()
+      await admin.del(
+        `loremaster:v1:queue:loremaster-warm-v1:${warmJobId(stuckId)}`,
+        `loremaster:v1:queue:loremaster-warm-v1:${warmJobId(stuckId)}:lock`,
+      )
+      await admin.lrem(
+        'loremaster:v1:queue:loremaster-warm-v1:active',
+        0,
+        warmJobId(stuckId),
+      )
+    }
+  }, 30_000)
+
   it('recovers from a producer connection outage and selects the newly current revision', async () => {
     let current = '66666666-6666-4666-8666-666666666666'
     const events: string[] = []

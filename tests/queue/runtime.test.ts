@@ -111,13 +111,13 @@ it('denies an unreviewed BullMQ script before any Redis command', () => {
     fake as unknown as Parameters<typeof guardQueueClient>[0],
     'producer',
   )
-  client.defineCommand('arbitrary:5.81.5', {
+  client.defineCommand('arbitrary:6.7.13', {
     numberOfKeys: 1,
     lua: "return redis.call('GET',KEYS[1])",
   })
   const command = (
     client as unknown as Record<string, (args: string[]) => Promise<unknown>>
-  )['arbitrary:5.81.5']
+  )['arbitrary:6.7.13']
   expect(command).toBeDefined()
   expect(() =>
     command!(['loremaster:v1:queue:loremaster-warm-v1:wait']),

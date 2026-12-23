@@ -174,6 +174,18 @@ try {
       ])
       assert.notEqual(rejection.status, 0)
     }
+    // BullMQ 6 has an optional pg peer; the observer must not ship a database client.
+    if (name === 'observer')
+      docker([
+        'run',
+        '--rm',
+        '--network=none',
+        '--entrypoint',
+        node,
+        image(name),
+        '-e',
+        "const fs=require('fs');const names=fs.readdirSync('/app',{recursive:true}).filter((f)=>f.endsWith('package.json')).map((f)=>JSON.parse(fs.readFileSync('/app/'+f,'utf8')).name);if(!names.includes('bullmq')||names.includes('pg'))process.exit(1)",
+      ])
     assert(
       !config.Env.some((x) =>
         /(?:password|postgres(?:ql)?:\/\/|redis:\/\/)/iu.test(x),

@@ -221,11 +221,9 @@ export function createWarmWorker(
         redis?.disconnect(false)
         if (!drained) {
           // BullMQ reuses the first close() promise; close(true) cannot interrupt it.
-          const blocking = worker as unknown as {
-            blockingConnection: { disconnect(wait: boolean): Promise<void> }
-          }
-          void blocking.blockingConnection
-            .disconnect(false)
+          void worker
+            .getBackend()
+            .disconnectBlocking(false)
             .catch(() => undefined)
         }
       })()
