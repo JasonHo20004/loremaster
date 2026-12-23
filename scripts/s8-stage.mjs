@@ -143,6 +143,8 @@ function packageRuntime(profile) {
     ])) {
       // S7 deliberately uses MessagePack's JavaScript implementation.
       if (name === 'msgpackr-extract') continue
+      // The queue uses Redis only; BullMQ's PostgreSQL backend stays out (ADR 0009).
+      if (pkg.name === 'bullmq' && name === 'pg') continue
       const location = dependency(source, name)
       if (!location) {
         if (

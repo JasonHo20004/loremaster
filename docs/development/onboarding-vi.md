@@ -59,11 +59,11 @@ Chưa có trong phạm vi MVP: nhiều loại vụ án, khôi phục tài khoả
 | ---------------------------- | ---------------------------------------------------------------- |
 | Runtime và quản lý workspace | Node.js `22.23.3`, pnpm `11.19.0`, Corepack                      |
 | Ngôn ngữ                     | TypeScript `6.0.3`, ES modules                                   |
-| Web                          | React `19.3.0`, Vite `8.3.3`                                     |
+| Web                          | React `19.3.0`, Vite `8.3.7`                                     |
 | HTTP API                     | Express `5.2.1`                                                  |
 | Hợp đồng và validation       | Zod `4.6.4`, `@loremaster/contracts`                             |
 | Database                     | PostgreSQL; SQL migrations và driver `pg` `8.16.3`, không có ORM |
-| Cache và queue               | Redis; BullMQ `5.81.5`, ioredis `5.11.1`                         |
+| Cache và queue               | Redis; BullMQ `6.7.13`, ioredis `5.11.1`                         |
 | Kiểm thử                     | Vitest `5.0.5`, Supertest, Playwright `1.63.0`, axe              |
 | Chất lượng và CI             | ESLint, Prettier, GitHub Actions, dependency audit, Gitleaks     |
 

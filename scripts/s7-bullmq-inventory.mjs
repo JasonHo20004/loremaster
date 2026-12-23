@@ -10,7 +10,7 @@ const require = createRequire(
 )
 const scripts = require('bullmq/dist/cjs/scripts/index.js')
 const packageVersion = require('bullmq/package.json').version
-if (packageVersion !== '5.81.5') throw new Error('Unexpected BullMQ version')
+if (packageVersion !== '6.7.13') throw new Error('Unexpected BullMQ version')
 
 const inventoryPath = new URL(
   '../ops/redis/bullmq-script-inventory.json',

@@ -15,12 +15,12 @@
     },
     "loremaster_producer": {
       "patterns": ["~loremaster:v1:queue:loremaster-warm-v1:*"],
-      "commands": ["eval", "evalsha", "info", "hget", "hgetall", "hmset", "llen", "zcard", "time", "zremrangebyscore", "zscore", "zadd", "zrem", "pexpire"],
+      "commands": ["eval", "evalsha", "info", "hget", "hgetall", "hset", "llen", "zcard", "time", "zremrangebyscore", "zscore", "zadd", "zrem", "pexpire"],
       "bullmqRole": "producer"
     },
     "loremaster_worker": {
       "patterns": ["~loremaster:v1:queue:loremaster-warm-v1:*"],
-      "commands": ["eval", "evalsha", "info", "hget", "hgetall", "hmset", "llen", "zcard", "bzpopmin", "set"],
+      "commands": ["eval", "evalsha", "info", "hget", "hgetall", "hset", "llen", "zcard", "bzpopmin", "set"],
       "bullmqRole": "worker"
     },
     "loremaster_observer": {

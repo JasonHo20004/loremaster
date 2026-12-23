@@ -237,7 +237,7 @@ The [Redis contract](../../ops/redis/README.md) lists runtime process inputs,
 ACL operations, connection limits, deadlines and budgets. These parsers and
 policies do not activate Redis in the host application.
 
-BullMQ 5.81.5 and ioredis 5.11.1 are pinned in the lockfile. The optional
+BullMQ 6.7.13 and ioredis 5.11.1 are pinned in the lockfile. The optional
 `msgpackr-extract` install script is explicitly disabled in
 `pnpm-workspace.yaml`; MessagePack provides its JavaScript implementation.
 Frozen installs must honor that decision without interactive build approval.

@@ -8,7 +8,7 @@ authoritative and the local limiter always runs. [S7 acceptance](../../docs/arch
 
 | Item | Frozen contract |
 | --- | --- |
-| Dependencies | BullMQ 5.81.5; one ioredis version, 5.11.1; MIT; Node >=12.22.0 |
+| Dependencies | BullMQ 6.7.13 ([ADR 0009](../../docs/adr/0009-bullmq-6.md)); one ioredis version, 5.11.1; MIT; Node >=14.18.0 |
 | Test prerequisite | Redis 7.4.5; exact image digest in `plans/s7-preflight.md` |
 | Queue name / prefix | `loremaster-warm-v1` / `loremaster:v1:queue` |
 | Job / payload | `warm-current-revision-v1`; exact `{version:1,revisionId:<lowercase UUID>}`, max 128 UTF-8 bytes |
@@ -79,8 +79,8 @@ debugging, or arbitrary script-loading/execution through a public port.
 | API cache | `loremaster:v1:revision:*:suggestions` | `GET`; port accepts only an exact UUID-derived key |
 | Worker cache | Suggestion pattern and `loremaster:v1:revision:admission` | Reviewed atomic cache-set operation: `TIME`, `ZREMRANGEBYSCORE`, `ZSCORE`, `ZCARD`, `ZADD`, `PEXPIRE`, `SET`, `EVAL`; no delete port |
 | API limiter | `loremaster:v1:limit:*` | `TIME`, `GET`, `INCR`, `PEXPIRE`, `ZADD`, `ZCARD`, `ZREMRANGEBYSCORE`, `EVAL`; one reviewed `limiter-v1` operation only |
-| Producer | `loremaster:v1:queue:loremaster-warm-v1:*` | Reviewed producer admission plus direct `INFO`, `HGET`, `HGETALL`, `HMSET`, `LLEN`, `ZCARD`, `TIME`, `ZREMRANGEBYSCORE`, `ZSCORE`, `ZADD`, `ZREM`, `PEXPIRE`, `EVAL`, `EVALSHA`; plus exact command union of producer scripts in the inventory |
-| Worker queue | Same queue pattern | Direct `INFO`, `HGET`, `HGETALL`, `HMSET`, `BZPOPMIN`, exact heartbeat `SET`, `EVAL`, `EVALSHA`; plus exact command union of worker scripts in the inventory |
+| Producer | `loremaster:v1:queue:loremaster-warm-v1:*` | Reviewed producer admission plus direct `INFO`, `HGET`, `HGETALL`, `HSET`, `LLEN`, `ZCARD`, `TIME`, `ZREMRANGEBYSCORE`, `ZSCORE`, `ZADD`, `ZREM`, `PEXPIRE`, `EVAL`, `EVALSHA`; plus exact command union of producer scripts in the inventory |
+| Worker queue | Same queue pattern | Direct `INFO`, `HGET`, `HGETALL`, `HSET`, `BZPOPMIN`, exact heartbeat `SET`, `EVAL`, `EVALSHA`; plus exact command union of worker scripts in the inventory |
 | Observer | Same queue pattern | `LLEN`, `ZCARD`, `ZRANGE` with a maximum one-element range and `WITHSCORES`, exact heartbeat `GET`; no hashes, job bodies, streams, write commands or scripts |
 
 `bullmq-script-inventory.json` lists the complete expanded source SHA-256,

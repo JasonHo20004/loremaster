@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "bullmqVersion": "5.81.5",
+  "bullmqVersion": "6.7.13",
   "scripts": {
     "addStandardJob": {
       "roles": [
         "producer"
       ],
       "numberOfKeys": 9,
-      "sha256": "bf8af225db20b7d8eb5f3d71b607869b2507020f8022668a6976bd01ca78171c",
+      "sha256": "2eee45c9ffc54d24681b737f926016a7f7464f0d32a5f87f623bffa2fc55413c",
       "dynamicPushCommands": [
         "lpush",
         "rpush"
@@ -22,9 +22,11 @@
         "hset",
         "incr",
         "llen",
+        "lpos",
         "lpush",
         "lrange",
         "persist",
+        "pttl",
         "rpush",
         "sadd",
         "scard",
@@ -33,6 +35,7 @@
         "zadd",
         "zrange",
         "zrem",
+        "zrevrangebyscore",
         "zscore"
       ]
     },
@@ -53,7 +56,7 @@
         "producer"
       ],
       "numberOfKeys": 2,
-      "sha256": "274144c90f5adaa9260c193a5dfd1b36f6a179dadfdea44d0f10b77ec406f645",
+      "sha256": "a523e7d9273626074b5308ffec5a010385e7501d7004763610f888cd36eea3f1",
       "dynamicPushCommands": [
         "rpush"
       ],
@@ -83,11 +86,12 @@
         "worker"
       ],
       "numberOfKeys": 11,
-      "sha256": "ee4a8eb48cad650aec886580e128418d44582f68b5202a11dcac48bb3dcae117",
+      "sha256": "7d35069db0b831af1bd1b2d5eb8d524e86fc7d3280b8c684a96b6614bad7d79a",
       "dynamicPushCommands": [],
       "commands": [
         "del",
         "get",
+        "hexists",
         "hget",
         "hgetall",
         "hincrby",
@@ -115,7 +119,7 @@
         "worker"
       ],
       "numberOfKeys": 14,
-      "sha256": "9d799b4cf5684d0db297ca435613c5dedc89620eb5554d75ed611c64074867d2",
+      "sha256": "fa9d6f5a0b071ca9ef4c2cf9cac71c0dd457a574678963e551d40099dd2e3889",
       "dynamicPushCommands": [
         "lpush",
         "rpush"
@@ -125,6 +129,7 @@
         "exists",
         "get",
         "hdel",
+        "hexists",
         "hget",
         "hgetall",
         "hincrby",
@@ -164,7 +169,7 @@
         "worker"
       ],
       "numberOfKeys": 9,
-      "sha256": "3a55e07ca3f0a0bff611f935c09710f4abdb91342adcf015fcfd414e87e73248",
+      "sha256": "dad86d89b50d825fb9ad1e95ef0ca9ae459ba16e837663fdbfc7be6de003debb",
       "dynamicPushCommands": [
         "rpush"
       ],
@@ -192,13 +197,14 @@
       "roles": [
         "worker"
       ],
-      "numberOfKeys": 12,
-      "sha256": "05b88d96e7d47673b729f38b24a01e4818d0bf98d4d8fe26a217cf5c2a977dfc",
+      "numberOfKeys": 11,
+      "sha256": "1a7b9311ef92fd66416973c29fa8b2c909cec58d0bfcf3e5ab53bb07ea1664d7",
       "dynamicPushCommands": [],
       "commands": [
         "del",
         "exists",
         "get",
+        "hexists",
         "hget",
         "hgetall",
         "hincrby",
@@ -228,7 +234,7 @@
         "worker"
       ],
       "numberOfKeys": 11,
-      "sha256": "5c98c7eae068e06d53dd55d468e397fa73e173697519d1ea8857172e8faa4abe",
+      "sha256": "01f75f76043050807bce00f70908be7c15c7a29ce5f1f69d85a24d15f1099967",
       "dynamicPushCommands": [
         "lpush",
         "rpush"
