@@ -7,18 +7,23 @@ disclosure rules and the S5 API contract do not change.
 
 ## Scope and acceptance
 
-| Slice | Deliverable                                                                                     | Gate                                                 | Status                                                                                                  |
-| ----- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| S10.0 | Pinned toolchain on the operator host; Windows path guard in build contexts                     | `pnpm run verify`, Docker suites                     | Done locally (2026-11-05)                                                                               |
-| S10.1 | API Prometheus sink and process metrics on an optional private port                             | `pnpm test`, `tests/api/server.test.ts`              | Done; live series in kind                                                                               |
-| S10.2 | Structured request logs (`ts`, `level`, `service`, `event`), redacted 5xx cause, fatal handlers | `tests/api/telemetry.test.ts`, `tests/observability` | Done; JSON lines in Loki                                                                                |
-| S10.3 | kube-prometheus-stack on kind via `pnpm s10 install`; ServiceMonitors; dashboards               | `pnpm test:s10`; targets `up`                        | Done; api×2 and observer targets up                                                                     |
-| S10.4 | SLO recording rules, burn-rate and platform alerts, runbooks                                    | `pnpm test:s10:rules` (promtool), `pnpm test:s10`    | Rules and tests done; Alertmanager receiver not chosen                                                  |
-| S10.5 | Loki and Alloy log collection, Grafana Loki datasource                                          | Loki labels show `loremaster` apps                   | Installed and verified                                                                                  |
-| S10.6 | PostgreSQL backup, restore and drill                                                            | `pnpm test:s10:restore`                              | [ADR 0006](../docs/adr/0006-backup-and-restore.md) proposed; awaiting acceptance and adversarial review |
-| S10.7 | TLS edge for the lab                                                                            | HTTPS browser journey                                | Not started; needs a decision on proxy trust                                                            |
-| S10.8 | Load test and failure drills                                                                    | k6 thresholds; drill records                         | Not started                                                                                             |
-| S10.9 | Content for current slots                                                                       | `GET /api/v1/cases/current` playable today           | Not started                                                                                             |
+| Slice | Deliverable                                                                                     | Gate                                                 | Status                                                                                    |
+| ----- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| S10.0 | Pinned toolchain on the operator host; Windows path guard in build contexts                     | `pnpm run verify`, Docker suites                     | Done locally (2026-11-05)                                                                 |
+| S10.1 | API Prometheus sink and process metrics on an optional private port                             | `pnpm test`, `tests/api/server.test.ts`              | Done; live series in kind                                                                 |
+| S10.2 | Structured request logs (`ts`, `level`, `service`, `event`), redacted 5xx cause, fatal handlers | `tests/api/telemetry.test.ts`, `tests/observability` | Done; JSON lines in Loki                                                                  |
+| S10.3 | kube-prometheus-stack on kind via `pnpm s10 install`; ServiceMonitors; dashboards               | `pnpm test:s10`; targets `up`                        | Done; api×2 and observer targets up                                                       |
+| S10.4 | SLO recording rules, burn-rate and platform alerts, runbooks                                    | `pnpm test:s10:rules` (promtool), `pnpm test:s10`    | Rules and tests done; Alertmanager receiver not chosen                                    |
+| S10.5 | Loki and Alloy log collection, Grafana Loki datasource                                          | Loki labels show `loremaster` apps                   | Installed and verified                                                                    |
+| S10.6 | PostgreSQL backup, restore and drill                                                            | —                                                    | Moved to S11.6; [ADR 0006](../docs/adr/0006-backup-and-restore.md) revised for production |
+| S10.7 | TLS edge for the lab                                                                            | —                                                    | Moved to S11.5 (production TLS)                                                           |
+| S10.8 | Load test and failure drills                                                                    | —                                                    | Moved to S11.9                                                                            |
+| S10.9 | Content for current slots                                                                       | —                                                    | Moved to S11.8                                                                            |
+
+**Closed 2026-11-30.** The repository owner chose single-VPS production
+over further lab work ([ADR 0007](../docs/adr/0007-production-hosting.md),
+proposed). S10 closes with S10.0–S10.5. S10.6–S10.9 and the open items below
+move to the [S11 production plan](s11-production.md).
 
 ## Decisions
 
