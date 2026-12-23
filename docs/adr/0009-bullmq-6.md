@@ -1,9 +1,9 @@
 # ADR 0009: BullMQ 6 for the cache-warming queue
 
-Status: Proposed | Date: 2026-12-23
+Status: Accepted | Date: 2026-12-23
 
-The repository owner chose this upgrade over an audit exception. Merging the
-change that carries this record accepts it. Numbers 0007 and 0008 are reserved
+The repository owner chose this upgrade over an audit exception and accepted
+this record by merging it. Numbers 0007 and 0008 are reserved
 by the open S10/S11 branch.
 
 ## Context
